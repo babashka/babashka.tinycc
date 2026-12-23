@@ -42,5 +42,9 @@ jobs:
           bash <(curl -s https://raw.githubusercontent.com/babashka/babashka/master/install) --dev-build --dir bin
           echo "$PWD/bin" >> "$GITHUB_PATH"
 
+      - name: Install Dutch locale (linux)
+        if: runner.os == 'Linux'
+        run: sudo locale-gen nl_NL.UTF-8
+
       - name: Run tests
         run: bb test:${{ matrix.host }}

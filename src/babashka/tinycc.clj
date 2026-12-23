@@ -26,6 +26,23 @@
 (defcfn ^:private tcc-relocate {:library lib} "tcc_relocate" [:pointer] :int)
 (defcfn ^:private tcc-get-symbol {:library lib} "tcc_get_symbol" [:pointer :string] :pointer)
 
+(defcfn ^:private newlocale "newlocale" [:int :string :pointer] :pointer)
+(defcfn ^:private uselocale "uselocale" [:pointer] :pointer)
+
+(def ^:private lc-numeric-mask
+  "LC_NUMERIC_MASK in locale.h."
+  (if (str/starts-with? (System/getProperty "os.name") "Mac") 16 2))
+
+(def ^:private c-locale (delay (newlocale lc-numeric-mask "C" ffi/null)))
+
+(defn- with-c-locale
+  "Calls f with the C locale on the current thread, so TinyCC reads 1.5 as 1.5."
+  [f]
+  (if (fs/windows?)
+    (f)
+    (let [previous (uselocale @c-locale)]
+      (try (f) (finally (uselocale previous))))))
+
 (def ^:private output-memory 1)
 
 (def ^:private fedora-library-path "/usr/lib64")
@@ -93,7 +110,7 @@
      (reset! messages [])
      (let [state (tcc-new)]
        (try
-         (compile-state state src opts)
+         (with-c-locale #(compile-state state src opts))
          (catch Throwable e
            (tcc-delete state)
            (throw e)))

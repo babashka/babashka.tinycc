@@ -90,6 +90,17 @@
   (ffi/with-open [arena (ffi/confined-arena)]
     (apply (ffi/cfn (tcc/get-symbol (tcc/compile arena src opts) f) argtypes rettype) args)))
 
+(deftest locale-test
+  (testing "a decimal number in C keeps its fraction in a locale with a decimal comma"
+    (let [set-locale #(run "#include <locale.h>
+                            int f(const char *name) { return setlocale(LC_NUMERIC, name) != 0; }"
+                           nil "f" [:string] :int %)]
+      (try
+        (when (zero? (set-locale "nl_NL.UTF-8"))
+          (println "Locale nl_NL.UTF-8 is not installed"))
+        (is (= 1.5 (run "double f(void) { return 1.5; }" nil "f" [] :double)))
+        (finally (set-locale ""))))))
+
 (deftest compile-test
   (testing "several functions and a global variable come from one compile"
     (ffi/with-open [arena (ffi/confined-arena)]
