@@ -24,15 +24,22 @@ apt install libc6-dev # Debian and Ubuntu
 dnf install glibc-devel # Fedora
 ```
 
-Write a function in C and call it:
+Write a function in C and call it, here the fast inverse square root adapted from
+[Quake III](https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/game/q_math.c#L552-L572):
 
 ```clojure
 (require '[babashka.tinycc :as tcc])
 
-(tcc/defn fib [:int] :int
-  "int fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }")
+(tcc/defn fast-inv-sqrt [:float] :float
+  "float fast_inv_sqrt(float x) {
+     float half = 0.5f * x;
+     int i = *(int *) &x; // evil floating point bit level hacking
+     i = 0x5f3759df - (i >> 1);
+     x = *(float *) &i;
+     return x * (1.5f - half * x * x);
+   }")
 
-(fib 35) ;;=> 9227465
+(fast-inv-sqrt 4.0) ;;=> 0.49915358
 ```
 
 ## Examples
