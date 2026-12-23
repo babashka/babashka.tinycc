@@ -7,6 +7,9 @@ The TinyCC library is downloaded on first use with
 [babashka.artifact](https://github.com/babashka/babashka.artifact), so you do not
 need to install a C compiler.
 
+This library may still change. Breaking changes are documented in the
+[changelog](CHANGELOG.md), so check it before you upgrade.
+
 ## Quickstart
 
 Add the library to `deps.edn` or `bb.edn`:
