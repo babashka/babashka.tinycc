@@ -83,4 +83,5 @@ jobs:
         run: |
           bb native:manifest --tag "$GITHUB_REF_NAME" --dir dist > manifest.edn
           cat manifest.edn
-          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --latest=false --notes "" dist/*.zip target/tinycc-*-source.zip manifest.edn
+          source="$(unzip -p dist/tinycc-*-linux-x86_64.zip '*/SOURCE')"
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --latest=false --notes "Built from $source" dist/*.zip target/tinycc-*-source.zip manifest.edn

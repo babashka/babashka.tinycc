@@ -7,6 +7,8 @@
 
 (def repo "https://github.com/TinyCC/tinycc")
 (def commit "3d75aa81765c1231b00a54249e3febb3619f0fb0")
+;; the TinyCC version and a build number, increment it for each release
+(def version "0.9.28rc-1")
 
 (def platform (artifact/platform))
 (def os (:os platform))
@@ -14,10 +16,8 @@
 
 (def lib-name ({:macos "libtcc.dylib" :linux "libtcc.so" :windows "libtcc.dll"} os))
 
-(def version (str "tinycc-" (subs commit 0 7)))
-
 (defn archive-name [os arch]
-  (str version "-" (name os) "-" (name arch)))
+  (str "tinycc-" version "-" (name os) "-" (name arch)))
 
 (def macos-sdks
   ["/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
@@ -132,9 +132,10 @@
   "Writes the TinyCC source of the pinned commit to a zip file in target/."
   [_]
   (let [src (fs/absolutize "target/tinycc-src")
-        zip (str (fs/absolutize (fs/path "target" (str version "-source.zip"))))]
+        prefix (str "tinycc-" version)
+        zip (str (fs/absolutize (fs/path "target" (str prefix "-source.zip"))))]
     (fetch-source src)
-    (shell {:dir (str src)} "git" "archive" "--format=zip" (str "--prefix=" version "/") "-o" zip "HEAD")
+    (shell {:dir (str src)} "git" "archive" "--format=zip" (str "--prefix=" prefix "/") "-o" zip "HEAD")
     (println zip)))
 
 (defn run-tests
@@ -151,10 +152,13 @@
         (shell "bb" "test-native/tinycc.clj" lib)))))
 
 (defn manifest
-  "Prints the babashka.artifact manifest for the archives in dir."
+  "Prints the babashka.artifact manifest for the archives in dir.
+  Throws if tag is not native- and the version."
   {:org.babashka/cli {:spec {:tag {:require true :desc "Release tag"}
                              :dir {:default "target" :desc "Directory with the archives"}}}}
   [{:keys [tag dir]}]
+  (when-not (= tag (str "native-" version))
+    (throw (ex-info (str "Expected tag native-" version ", got " tag) {:tag tag})))
   (pprint/pprint
    {:artifacts
     (vec (for [[os arch lib] [[:macos :aarch64 "libtcc.dylib"]

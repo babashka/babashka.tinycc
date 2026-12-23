@@ -3,7 +3,7 @@ Copyright (c) 2001-2004 Fabrice Bellard and the TinyCC contributors
 
 This archive is built from unmodified TinyCC source. The file SOURCE names the
 commit. The release with this archive also has the source as
-tinycc-<commit>-source.zip. The build script is bb/native.clj in
+tinycc-<version>-source.zip. The build script is bb/native.clj in
 https://github.com/babashka/babashka.tinycc.
 
 TinyCC has the GNU Lesser General Public License, version 2 or later. The file
