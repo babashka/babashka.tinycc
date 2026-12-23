@@ -16,6 +16,8 @@
 
 (def lib-name ({:macos "libtcc.dylib" :linux "libtcc.so" :windows "libtcc.dll"} os))
 
+(def tag (str "native-" version))
+
 (defn archive-name [os arch]
   (str "tinycc-" version "-" (name os) "-" (name arch)))
 
@@ -157,8 +159,8 @@
   {:org.babashka/cli {:spec {:tag {:require true :desc "Release tag"}
                              :dir {:default "target" :desc "Directory with the archives"}}}}
   [{:keys [tag dir]}]
-  (when-not (= tag (str "native-" version))
-    (throw (ex-info (str "Expected tag native-" version ", got " tag) {:tag tag})))
+  (when-not (= tag native/tag)
+    (throw (ex-info (str "Expected tag " native/tag ", got " tag) {:tag tag})))
   (pprint/pprint
    {:artifacts
     (vec (for [[os arch lib] [[:macos :aarch64 "libtcc.dylib"]
@@ -173,3 +175,15 @@
                   {:url (str "https://github.com/babashka/babashka.tinycc/releases/download/" tag "/" archive ".zip")
                    :sha256 (artifact/sha256 zip)
                    :file (str archive "/lib/" lib)})))}))
+
+(defn release
+  "Tags the current commit with the version of the binaries and pushes the tag."
+  [_]
+  (shell "git" "tag" tag)
+  (shell "git" "push" "origin" tag))
+
+(defn download-manifest
+  "Writes the manifest of the release for tag to resources/."
+  [_]
+  (shell "gh" "release" "download" tag "-p" "manifest.edn" "--clobber"
+         "-D" "resources/META-INF/babashka/artifacts/org.babashka/tinycc"))

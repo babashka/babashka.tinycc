@@ -26,6 +26,10 @@
                  :exec-fn native/source}
   native:manifest {:doc "Print the manifest for the archives in --dir and a release --tag"
                    :exec-fn native/manifest}
+  native:release {:doc "Push a tag for version in bb/native.clj. CI builds and releases the binaries"
+                  :exec-fn native/release}
+  native:download-manifest {:doc "Write the manifest of that release to resources/"
+                            :exec-fn native/download-manifest}
 
   bump-release
   {:doc "Bump release counter and turn the Unreleased changelog header into the new version"

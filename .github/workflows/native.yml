@@ -5,6 +5,7 @@ on:
     branches: ["**"]
     tags: ["native-*"]
     paths: ["bb/native.clj", "test-native/**", "licenses/tinycc/**", ".github/workflows/native.yml", "bb.edn", "deps.edn"]
+  workflow_dispatch:
   pull_request:
     paths: ["bb/native.clj", "test-native/**", "licenses/tinycc/**", ".github/workflows/native.yml", "bb.edn", "deps.edn"]
 
