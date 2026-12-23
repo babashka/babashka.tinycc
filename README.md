@@ -17,6 +17,12 @@ Add the library to `deps.edn` or `bb.edn`:
 {:deps {io.github.babashka/babashka.tinycc {:git/sha "9bb73ead228ae397d8ced6fcfeaefdb015e867ef"}}}
 ```
 
+On Linux, install the C library development files:
+
+```shell
+apt install libc6-dev # Debian and Ubuntu
+```
+
 Write a function in C and call it:
 
 ```clojure
@@ -214,9 +220,9 @@ The TinyCC library is downloaded on first use with
 available for macOS and Linux (glibc) on aarch64 and x86_64, and for Windows on
 x86_64.
 
-To use C library headers such as `string.h` on macOS, install the Xcode command
-line tools. On Linux, install the C library development files, such as
-`libc6-dev`.
+On Linux, this library requires the C library development files, such as
+`libc6-dev`. To use C library headers such as `string.h` on macOS, install the
+Xcode command line tools.
 
 ## JVM
 
