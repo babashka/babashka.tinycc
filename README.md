@@ -7,8 +7,6 @@ The TinyCC library is downloaded on first use with
 [babashka.artifact](https://github.com/babashka/babashka.artifact), so you do not
 need to install a C compiler.
 
-An error in C code, such as an invalid pointer, can stop the whole process.
-
 ## Quickstart
 
 Add the library to `deps.edn` or `bb.edn`:
@@ -182,6 +180,9 @@ A C error throws an exception with the message of the compiler:
 The `ex-data` has the messages in `:messages` and
 `:babashka.tinycc/compile-error` as `:type`.
 
+An error while C code runs, such as the use of an invalid pointer, can stop the
+whole process.
+
 ## Options
 
 The `tcc/compile` function accepts these options in a map after the code. The
@@ -234,15 +235,6 @@ compiler: `cc`, or `cl` on Windows.
 ```shell
 bb native:build
 bb native:test
-```
-
-To release new binaries, increment the build number of `version` in
-`bb/native.clj` and push a tag with that version, such as `native-0.9.28rc-1`.
-When the release is available, commit its manifest:
-
-```shell
-gh release download native-0.9.28rc-1 -p manifest.edn --clobber \
-  -D resources/META-INF/babashka/artifacts/org.babashka/tinycc
 ```
 
 ## License
