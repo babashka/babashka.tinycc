@@ -21,6 +21,7 @@ On Linux, install the C library development files:
 
 ```shell
 apt install libc6-dev # Debian and Ubuntu
+dnf install glibc-devel # Fedora
 ```
 
 Write a function in C and call it:

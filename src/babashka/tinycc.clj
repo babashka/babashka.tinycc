@@ -28,6 +28,8 @@
 
 (def ^:private output-memory 1)
 
+(def ^:private fedora-library-path "/usr/lib64")
+
 (def ^:private messages (atom []))
 
 (def ^:private on-message
@@ -62,7 +64,9 @@
     (doseq [[sym _ :as entry] externs] (check (tcc-add-symbol state sym (symbol-pointer entry))))
     (check (tcc-compile-string state (if file-name (str "#line 1 \"" file-name "\"\n" src) src)))
     (doseq [file files] (check (tcc-add-file state (str file))))
-    (doseq [path library-paths] (check (tcc-add-library-path state (str path))))
+    (doseq [path (cond-> (vec library-paths)
+                   (fs/exists? fedora-library-path) (conj fedora-library-path))]
+      (check (tcc-add-library-path state (str path))))
     (doseq [library libraries] (check (tcc-add-library state library)))
     (check (tcc-relocate state))))
 
