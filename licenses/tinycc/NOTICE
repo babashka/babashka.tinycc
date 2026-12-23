@@ -1,0 +1,47 @@
+TinyCC, https://repo.or.cz/tinycc.git
+Copyright (c) 2001-2004 Fabrice Bellard and the TinyCC contributors
+
+This archive is built from unmodified TinyCC source. The file SOURCE names the
+commit. The release with this archive also has the source as
+tinycc-<commit>-source.zip. The build script is bb/native.clj in
+https://github.com/babashka/babashka.tinycc.
+
+TinyCC has the GNU Lesser General Public License, version 2 or later. The file
+COPYING has version 2.1. These parts have other terms:
+
+lib/atomic.S, in libtcc1.a
+  Copyright (C) 2012-2025 Free Software Foundation, Inc.
+  GPL 3 or later with the GCC Runtime Library Exception 3.1.
+  See licenses/GPL-3.0.txt and licenses/GCC-exception-3.1.txt.
+
+lib/libtcc1.c, in libtcc1.a on x86_64
+  Copyright (C) 1987, 1988, 1992, 1994, 1995 Free Software Foundation, Inc.
+  Parts copyright (c) 2002 Fabrice Bellard.
+  GPL 2 or later, see licenses/GPL-2.0.txt, with this exception:
+  In addition to the permissions in the GNU General Public License, the
+  Free Software Foundation gives you unlimited permission to link the
+  compiled version of this file into combinations with other programs,
+  and to distribute those combinations without any restriction coming
+  from the use of this file.  (The General Public License restrictions
+  do apply in other respects; for example, they cover modification of
+  the file, and distribution when not linked into a combine
+  executable.)
+
+lib/lib-arm64.c, in libtcc1.a on aarch64
+  Copyright (c) 2015 Edmund Grimley Evans
+  Copying and distribution of this file, with or without modification,
+  are permitted in any medium without royalty provided the copyright
+  notice and this notice are preserved.  This file is offered as-is,
+  without any warranty.
+
+include/stdatomic.h
+  Derived from clang, part of the LLVM Project.
+  Apache License 2.0 with LLVM Exceptions.
+  See licenses/Apache-2.0-LLVM-exception.txt.
+
+include/tcc/tcc_libm.h, on Windows
+  Mostly from musl, copyright (c) 2005-2014 Rich Felker, et al.
+  MIT license, in the file itself.
+
+Windows headers from the mingw-w64 runtime
+  Public domain, as stated in the files.

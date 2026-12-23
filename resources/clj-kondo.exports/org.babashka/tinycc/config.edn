@@ -1,0 +1,1 @@
+{:hooks {:analyze-call {babashka.tinycc/defn hooks.babashka.tinycc/compiled-defn}}}
