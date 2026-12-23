@@ -1,11 +1,10 @@
 # babashka.tinycc
 
-Compile and call C from Clojure with [TinyCC](https://repo.or.cz/tinycc.git), on
-[babashka](https://github.com/babashka/babashka) and the JVM.
+[![bb compatible](https://raw.githubusercontent.com/babashka/babashka/master/logo/badge.svg)](https://book.babashka.org#badges)
 
-The TinyCC library is downloaded on first use with
-[babashka.artifact](https://github.com/babashka/babashka.artifact), so you do not
-need to install a C compiler.
+Compile and call C from Clojure with [TinyCC](https://repo.or.cz/tinycc.git), on
+[babashka](https://github.com/babashka/babashka) and the JVM. You do not need to
+install a C compiler.
 
 This library may still undergo some changes. Breaking changes will be documented
 in the [changelog](CHANGELOG.md). Check it before upgrading.
@@ -210,8 +209,10 @@ babashka 1.13.233 or newer, or a dev build:
 bash <(curl -s https://raw.githubusercontent.com/babashka/babashka/master/install) --dev-build --dir /tmp
 ```
 
-TinyCC is available for macOS and Linux (glibc) on aarch64 and x86_64, and for
-Windows on x86_64.
+The TinyCC library is downloaded on first use with
+[babashka.artifact](https://github.com/babashka/babashka.artifact). It is
+available for macOS and Linux (glibc) on aarch64 and x86_64, and for Windows on
+x86_64.
 
 To use C library headers such as `string.h` on macOS, install the Xcode command
 line tools. On Linux, install the C library development files, such as
