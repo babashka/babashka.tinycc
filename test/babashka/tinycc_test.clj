@@ -20,10 +20,13 @@
      return sum;
    }")
 
+(tcc/defn positive? [:int] :bool
+  "_Bool positive_QMARK_(int x) { return x > 0; }")
+
 (tcc/defn ^:private renamed {:symbol "original" :defines {"N" 3}} [] :int
   "int original(void) { return N; }")
 
-(tcc/defn twice {:externs {"add" #'add}} [:int] :int
+(tcc/defn twice {:externs {"add" add}} [:int] :int
   "int add(int, int);
    int twice(int a) { return add(a, a); }")
 
@@ -34,15 +37,23 @@
     (is (= "Adds two ints." (:doc (meta #'add))))
     (is (:private (meta #'renamed)))
     (is (not (contains? (meta #'renamed) :defines))))
-  (testing "- in the name is _ in C, and C calls Clojure"
+  (testing "the name is munged to a C name"
+    (is (true? (positive? 1))))
+  (testing "C calls Clojure"
     (is (= 14 (sum-squares 3))))
   (testing ":symbol sets the C name"
     (is (= 3 (renamed))))
-  (testing "C calls the function of a tcc/defn var"
+  (testing "C calls a tcc/defn function"
     (is (= 10 (twice 5))))
   (testing "an error contains the C name and line"
     (is (thrown-with-msg? ExceptionInfo #"broken:2: error: 'x' undeclared"
                           (eval `(tcc/defn ~'broken [] :int "int broken(void) {\n return x;\n}")))))
+  (testing "ex-data of an error has the type, code and messages"
+    (let [src "int broken(void) { return x; }"
+          e (try (eval `(tcc/defn ~'broken [] :int ~src))
+                 (catch Exception e (first (filter ex-data (iterate ex-cause e)))))]
+      (is (= {:type ::tcc/compile-error :src src :messages ["broken:1: error: 'x' undeclared"]}
+             (ex-data e)))))
   (testing "a name that is not in the C code throws"
     (is (thrown-with-msg? ExceptionInfo #"Symbol not found: other"
                           (eval `(tcc/defn ~'other [] :int "int f(void) { return 1; }"))))))
@@ -53,7 +64,7 @@
   (testing "C calls the old function until its tcc/defn is evaluated again"
     (binding [*ns* (the-ns 'babashka.tinycc-test)]
       (let [callee #(eval `(tcc/defn ~'callee [] :int ~(str "int callee(void) { return " % "; }")))
-            caller #(eval '(tcc/defn caller {:externs {"callee" #'callee}} [] :int
+            caller #(eval '(tcc/defn caller {:externs {"callee" callee}} [] :int
                              "int callee(void); int caller(void) { return callee(); }"))
             call #((deref (ns-resolve 'babashka.tinycc-test %)))]
         (callee 1)
@@ -124,5 +135,5 @@
     (is (thrown-with-msg? ExceptionInfo #"library 'nosuchlib' not found"
                           (run "int f(void) { return 1; }" {:libraries ["nosuchlib"]} "f" [] :int))))
   (testing "a value in :externs that is not a pointer throws"
-    (is (thrown-with-msg? ExceptionInfo #"Not a pointer or a var of babashka.tinycc/defn: g"
-                          (run "int f(void) { return 1; }" {:externs {"g" #'run}} "f" [] :int)))))
+    (is (thrown-with-msg? ExceptionInfo #"Not a pointer or a function of babashka.tinycc/defn: g"
+                          (run "int f(void) { return 1; }" {:externs {"g" run}} "f" [] :int)))))
