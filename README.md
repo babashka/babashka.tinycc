@@ -15,7 +15,7 @@ in the [changelog](CHANGELOG.md). Check it before upgrading.
 Add the library to `deps.edn` or `bb.edn`:
 
 ```clojure
-{:deps {io.github.babashka/babashka.tinycc {:git/sha "<sha>"}}}
+{:deps {io.github.babashka/babashka.tinycc {:git/sha "9bb73ead228ae397d8ced6fcfeaefdb015e867ef"}}}
 ```
 
 Write a function in C and call it:
