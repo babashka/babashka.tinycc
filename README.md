@@ -14,7 +14,7 @@ in the [changelog](CHANGELOG.md). Check it before upgrading.
 Add the library to `deps.edn` or `bb.edn`:
 
 ```clojure
-{:deps {io.github.babashka/babashka.tinycc {:git/sha "9bb73ead228ae397d8ced6fcfeaefdb015e867ef"}}}
+{:deps {io.github.babashka/babashka.tinycc {:git/sha "1f1b72362535fc2c7be960a24ce310de16a3cc53"}}}
 ```
 
 On Linux, install the C library development files:
