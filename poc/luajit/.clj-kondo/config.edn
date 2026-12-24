@@ -1,0 +1,4 @@
+{:config-paths ["../../../.clj-kondo"
+                "../../../.clj-kondo/imports/babashka/ffi"]
+ :lint-as {luajit/defn clojure.core/defn
+           luajit/fn clojure.core/fn}}

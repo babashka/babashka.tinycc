@@ -1,0 +1,12 @@
+{:paths ["src" "test"]
+ :deps {org.babashka/tinycc {:local/root "../.."}}
+ :tasks
+ {build {:doc "Build LuaJIT into target/. Needs make and a C compiler"
+         :exec-fn luajit.build/build}
+  test {:doc "Run the tests on babashka"
+        :requires ([clojure.test :as t] [luajit-test])
+        :task (let [{:keys [fail error]} (t/run-tests 'luajit-test)]
+                (when (pos? (+ fail error))
+                  (throw (ex-info "Tests failed" {:babashka/exit 1}))))}
+  bench {:doc "Compare SCI, TinyCC and LuaJIT"
+         :exec-fn bench/run}}}
